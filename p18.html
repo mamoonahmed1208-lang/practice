@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+let employees = [
+    { id: 1, name: "Ali", salary: 25000 },
+    { id: 2, name: "Sara", salary: 30000 }
+];
+
+function addEmployee() {
+
+    let id = Number(prompt("Enter ID"));
+    let name = prompt("Enter Name");
+    let salary = Number(prompt("Enter Salary"));
+
+    employees.push({
+        id,
+        name,
+        salary
+    });
+
+    console.log("Employee Added");
+}
+
+function searchEmployee() {
+
+    let name = prompt("Enter Name");
+
+    let found = false;
+
+    for (let emp of employees) {
+
+        if (
+            emp.name.toLowerCase() ===
+            name.toLowerCase()
+        ) {
+
+            console.log(emp);
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Employee Not Found");
+    }
+}
+
+function updateSalary() {
+
+    let id = Number(prompt("Enter Employee ID"));
+
+    let found = false;
+
+    for (let emp of employees) {
+
+        if (emp.id === id) {
+
+            emp.salary = Number(
+                prompt("Enter New Salary")
+            );
+
+            console.log("Salary Updated");
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Employee Not Found");
+    }
+}
+
+function displayEmployees() {
+
+    for (let emp of employees) {
+        console.log(emp);
+    }
+}
+
+let choice;
+
+do {
+
+    choice = Number(prompt(
+        "1.Add Employee\n2.Search Employee\n3.Update Salary\n4.Display Employees\n5.Exit"
+    ));
+
+    if (choice === 1) {
+        addEmployee();
+    }
+    else if (choice === 2) {
+        searchEmployee();
+    }
+    else if (choice === 3) {
+        updateSalary();
+    }
+    else if (choice === 4) {
+        displayEmployees();
+    }
+
+} while (choice !== 5);
+    </script>
+</body>
+</html>

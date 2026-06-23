@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+
+let questions = [
+    {
+        question: "2 + 2 ?",
+        answer: "4"
+    },
+    {
+        question: "Capital of India ?",
+        answer: "Delhi"
+    }
+];
+
+let score = 0;
+
+let userAnswers = ["4", "Delhi"];
+
+for (let i = 0; i < questions.length; i++) {
+
+    if (
+        userAnswers[i].toLowerCase() ===
+        questions[i].answer.toLowerCase()
+    ) {
+
+        console.log("Correct");
+        score++;
+
+    } else {
+
+        console.log("Wrong");
+    }
+}
+
+console.log("Final Score:", score);
+    </script>
+</body>
+</html>

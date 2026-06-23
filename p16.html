@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+let students = [
+    {
+        rollNo: 101,
+        name: "Adil",
+        course: "BCA"
+    },
+    {
+        rollNo: 102,
+        name: "Ali",
+        course: "BTech"
+    }
+];
+
+function addStudent() {
+    let rollNo = Number(prompt("Enter Roll Number"));
+    let name = prompt("Enter Name");
+    let course = prompt("Enter Course");
+
+    students.push({
+        rollNo: rollNo,
+        name: name,
+        course: course
+    });
+
+    console.log("Student Added Successfully");
+}
+
+function displayStudents() {
+
+    if (students.length === 0) {
+        console.log("No Students Available");
+        return;
+    }
+
+    console.log("----- Student List -----");
+
+    for (let i = 0; i < students.length; i++) {
+
+        console.log(
+            "Roll No: " + students[i].rollNo +
+            ", Name: " + students[i].name +
+            ", Course: " + students[i].course
+        );
+    }
+}
+
+function searchStudent() {
+
+    let searchName = prompt("Enter Student Name");
+
+    let found = false;
+
+    for (let i = 0; i < students.length; i++) {
+
+        if (
+            students[i].name.toLowerCase() ===
+            searchName.toLowerCase()
+        ) {
+
+            console.log("Student Found");
+            console.log(students[i]);
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Student Not Found");
+    }
+}
+
+function deleteStudent() {
+
+    let roll = Number(prompt("Enter Roll Number"));
+
+    let found = false;
+
+    for (let i = 0; i < students.length; i++) {
+
+        if (students[i].rollNo === roll) {
+
+            students.splice(i, 1);
+
+            console.log("Student Deleted");
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Student Not Found");
+    }
+}
+
+let choice;
+
+do {
+
+    choice = Number(
+        prompt(
+            "1. Add Student\n" +
+            "2. Search Student\n" +
+            "3. Display Students\n" +
+            "4. Delete Student\n" +
+            "5. Exit"
+        )
+    );
+
+    if (choice === 1) {
+        addStudent();
+    }
+    else if (choice === 2) {
+        searchStudent();
+    }
+    else if (choice === 3) {
+        displayStudents();
+    }
+    else if (choice === 4) {
+        deleteStudent();
+    }
+    else if (choice === 5) {
+        console.log("Program Closed");
+    }
+    else {
+        console.log("Invalid Choice");
+    }
+
+} while (choice !== 5);
+
+
+
+    </script>
+</body>
+</html>

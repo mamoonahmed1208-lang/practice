@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+
+        let students = [
+    { name: "Adil", marks: 92 },
+    { name: "Ali", marks: 78 },
+    { name: "Sara", marks: 35 }
+];
+
+function getGrade(marks) {
+    if (marks >= 90) {
+        return "A+";
+    } else if (marks >= 80) {
+        return "A";
+    } else if (marks >= 70) {
+        return "B";
+    } else if (marks >= 40) {
+        return "C";
+    } else {
+        return "Fail";
+    }
+}
+
+for (let i = 0; i < students.length; i++) {
+    console.log( students[i].name +" | Marks: " + students[i].marks +
+    " | Grade: " + getGrade(students[i].marks) );
+}
+    </script>
+</body>
+</html>

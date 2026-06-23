@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+let books = [
+    { id: 1, title: "JavaScript", available: true },
+    { id: 2, title: "Python", available: true },
+    { id: 3, title: "Java", available: false }
+];
+
+function displayBooks() {
+    let i = 0;
+
+    while (i < books.length) {
+        console.log(
+            books[i].id,
+            books[i].title,
+            books[i].available ? "Available" : "Issued"
+        );
+        i++;
+    }
+}
+
+function searchBook(title) {
+    let found = false;
+
+    let i = 0;
+    while (i < books.length) {
+        if (books[i].title.toLowerCase() === title.toLowerCase()) {
+            console.log("Book Found:", books[i]);
+            found = true;
+            break;
+        }
+        i++;
+    }
+
+    if (!found) {
+        console.log("Book Not Found");
+    }
+}
+
+displayBooks();
+searchBook("Python");
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+let students = [
+    { name: "Adil", attendance: 80 },
+    { name: "Ali", attendance: 60 },
+    { name: "Sara", attendance: 90 }
+];
+
+for (let i = 0; i < students.length; i++) {
+
+    if (students[i].attendance >= 75) {
+        console.log(
+            students[i].name + " : Eligible"
+        );
+    } else {
+        console.log(
+            students[i].name + " : Not Eligible"
+        );
+    }
+}
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+let cart = [];
+
+function addProduct() {
+
+    let id = Number(prompt("Enter Product ID"));
+    let name = prompt("Enter Product Name");
+    let price = Number(prompt("Enter Price"));
+
+    cart.push({
+        id,
+        name,
+        price
+    });
+
+    console.log("Product Added");
+}
+
+function viewCart() {
+
+    for (let item of cart) {
+        console.log(item);
+    }
+}
+
+function calculateBill() {
+
+    let total = 0;
+
+    for (let item of cart) {
+        total += item.price;
+    }
+
+    if (total > 5000) {
+
+        total = total - (total * 10 / 100);
+
+        console.log("10% Discount Applied");
+    }
+
+    console.log("Total Bill =", total);
+}
+
+function removeProduct() {
+
+    let id = Number(prompt("Enter Product ID"));
+
+    for (let i = 0; i < cart.length; i++) {
+
+        if (cart[i].id === id) {
+
+            cart.splice(i, 1);
+
+            console.log("Product Removed");
+
+            return;
+        }
+    }
+
+    console.log("Product Not Found");
+}
+
+let choice;
+
+do {
+
+    choice = Number(prompt(
+        "1.Add Product\n2.View Cart\n3.Calculate Bill\n4.Remove Product\n5.Exit"
+    ));
+
+    if (choice === 1) {
+        addProduct();
+    }
+    else if (choice === 2) {
+        viewCart();
+    }
+    else if (choice === 3) {
+        calculateBill();
+    }
+    else if (choice === 4) {
+        removeProduct();
+    }
+
+} while (choice !== 5);
+
+    </script>
+</body>
+</html>

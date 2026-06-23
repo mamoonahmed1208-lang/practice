@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+let contacts = [
+    {
+        name: "Ali",
+        phone: "9999999999"
+    },
+    {
+        name: "Sara",
+        phone: "8888888888"
+    }
+];
+
+function searchContact(name) {
+
+    let found = false;
+
+    for (let i = 0; i < contacts.length; i++) {
+
+        if (
+            contacts[i].name.toLowerCase() ===
+            name.toLowerCase()
+        ) {
+
+            console.log(
+                "Phone:",
+                contacts[i].phone
+            );
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Contact Not Found");
+    }
+}
+
+searchContact("Sara");
+    </script>
+</body>
+</html>

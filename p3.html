@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+let employees = [
+    { id: 1, name: "Adil" },
+    { id: 2, name: "Ali" },
+    { id: 3, name: "Sara" }
+];
+
+function searchEmployee(name) {
+
+    let found = false;
+
+    for (let i = 0; i < employees.length; i++) {
+
+        if (
+            employees[i].name.toLowerCase() ===
+            name.toLowerCase()
+        ) {
+            found = true;
+            console.log("Employee Found");
+            console.log(employees[i]);
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Employee Not Found");
+    }
+}
+
+searchEmployee("Ali");
+    </script>
+</body>
+</html>

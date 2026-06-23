@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+let books = [
+    { id: 1, title: "JavaScript", available: true },
+    { id: 2, title: "Python", available: true }
+];
+
+function addBook() {
+    let id = Number(prompt("Enter Book ID"));
+    let title = prompt("Enter Book Title");
+
+    books.push({
+        id: id,
+        title: title,
+        available: true
+    });
+
+    console.log("Book Added");
+}
+
+function searchBook() {
+    let title = prompt("Enter Book Title");
+
+    let found = false;
+
+    for (let i = 0; i < books.length; i++) {
+
+        if (
+            books[i].title.toLowerCase() ===
+            title.toLowerCase()
+        ) {
+            console.log(books[i]);
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Book Not Found");
+    }
+}
+
+function issueBook() {
+    let id = Number(prompt("Enter Book ID"));
+
+    let found = false;
+
+    for (let i = 0; i < books.length; i++) {
+
+        if (books[i].id === id) {
+
+            if (books[i].available) {
+                books[i].available = false;
+                console.log("Book Issued");
+            } else {
+                console.log("Book Already Issued");
+            }
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Book Not Found");
+    }
+}
+
+function displayBooks() {
+
+    for (let book of books) {
+        console.log(book);
+    }
+}
+
+let choice;
+
+do {
+
+    choice = Number(prompt(
+        "1.Add Book\n2.Search Book\n3.Issue Book\n4.Display Books\n5.Exit"
+    ));
+
+    if (choice === 1) {
+        addBook();
+    }
+    else if (choice === 2) {
+        searchBook();
+    }
+    else if (choice === 3) {
+        issueBook();
+    }
+    else if (choice === 4) {
+        displayBooks();
+    }
+
+} while (choice !== 5);
+
+
+    </script>
+</body>
+</html>

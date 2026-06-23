@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+let accounts = [];
+
+function createAccount() {
+
+    let accountNo = Number(
+        prompt("Enter Account Number")
+    );
+
+    let name = prompt("Enter Name");
+
+    let balance = Number(
+        prompt("Enter Initial Balance")
+    );
+
+    accounts.push({
+        accountNo,
+        name,
+        balance
+    });
+
+    console.log("Account Created");
+}
+
+function deposit() {
+
+    let accountNo = Number(
+        prompt("Enter Account Number")
+    );
+
+    let amount = Number(
+        prompt("Enter Amount")
+    );
+
+    for (let acc of accounts) {
+
+        if (acc.accountNo === accountNo) {
+
+            acc.balance += amount;
+
+            console.log(
+                "Updated Balance:",
+                acc.balance
+            );
+
+            return;
+        }
+    }
+
+    console.log("Account Not Found");
+}
+
+function withdraw() {
+
+    let accountNo = Number(
+        prompt("Enter Account Number")
+    );
+
+    let amount = Number(
+        prompt("Enter Amount")
+    );
+
+    for (let acc of accounts) {
+
+        if (acc.accountNo === accountNo) {
+
+            if (amount <= acc.balance) {
+
+                acc.balance -= amount;
+
+                console.log(
+                    "Updated Balance:",
+                    acc.balance
+                );
+
+            } else {
+
+                console.log(
+                    "Insufficient Balance"
+                );
+            }
+
+            return;
+        }
+    }
+
+    console.log("Account Not Found");
+}
+
+function checkBalance() {
+
+    let accountNo = Number(
+        prompt("Enter Account Number")
+    );
+
+    for (let acc of accounts) {
+
+        if (acc.accountNo === accountNo) {
+
+            console.log(
+                "Balance:",
+                acc.balance
+            );
+
+            return;
+        }
+    }
+
+    console.log("Account Not Found");
+}
+
+let choice;
+
+do {
+
+    choice = Number(prompt(
+        "1.Create Account\n2.Deposit\n3.Withdraw\n4.Check Balance\n5.Exit"
+    ));
+
+    if (choice === 1) {
+        createAccount();
+    }
+    else if (choice === 2) {
+        deposit();
+    }
+    else if (choice === 3) {
+        withdraw();
+    }
+    else if (choice === 4) {
+        checkBalance();
+    }
+
+} while (choice !== 5);
+
+console.log("Thank You");
+    </script>
+</body>
+</html>

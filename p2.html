@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+let balance = 5000;
+let choice;
+
+function deposit(amount) {
+    balance += amount;
+    console.log("Deposited:", amount);
+}
+
+function withdraw(amount) {
+    if (amount <= balance) {
+        balance -= amount;
+        console.log("Withdrawn:", amount);
+    } else {
+        console.log("Insufficient Balance");
+    }
+}
+
+do {
+    choice = Number(prompt(
+        "1.Check Balance\n2.Deposit\n3.Withdraw\n4.Exit"
+    ));
+
+    if (choice === 1) {
+        console.log("Balance:", balance);
+    } else if (choice === 2) {
+        let amt = Number(prompt("Enter Amount"));
+        deposit(amt);
+    } else if (choice === 3) {
+        let amt = Number(prompt("Enter Amount"));
+        withdraw(amt);
+    }
+
+} while (choice !== 4);
+
+console.log("Thank You");
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+let usernames = [
+    "adil",
+    "ali",
+    "sara",
+    "john"
+];
+
+function checkUsername(username) {
+
+    let found = false;
+
+    for (let i = 0; i < usernames.length; i++) {
+
+        if (
+            usernames[i].toLowerCase() ===
+            username.toLowerCase()
+        ) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found) {
+        console.log("Username Already Exists");
+    } else {
+        console.log("Username Available");
+    }
+}
+
+checkUsername("Ali");
+    </script>
+</body>
+</html>

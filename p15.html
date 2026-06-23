@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+
+let students = [
+    {
+        rollNo: 101,
+        name: "Adil",
+        course: "BCA",
+        marks: 88
+    },
+    {
+        rollNo: 102,
+        name: "Ali",
+        course: "BTech",
+        marks: 92
+    }
+];
+
+function displayStudents() {
+
+    let i = 0;
+
+    while (i < students.length) {
+
+        console.log(students[i]);
+
+        i++;
+    }
+}
+
+function searchStudent(name) {
+
+    let found = false;
+
+    for (let i = 0; i < students.length; i++) {
+
+        if (
+            students[i].name.toLowerCase() ===
+            name.toLowerCase()
+        ) {
+
+            console.log(students[i]);
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        console.log("Student Not Found");
+    }
+}
+
+function findTopper() {
+
+    let topper = students[0];
+
+    for (let i = 1; i < students.length; i++) {
+
+        if (
+            students[i].marks >
+            topper.marks
+        ) {
+            topper = students[i];
+        }
+    }
+
+    console.log("Topper:", topper);
+}
+
+function deleteStudent(rollNo) {
+
+    for (let i = 0; i < students.length; i++) {
+
+        if (students[i].rollNo === rollNo) {
+
+            students.splice(i, 1);
+
+            console.log("Deleted");
+            return;
+        }
+    }
+
+    console.log("Student Not Found");
+}
+
+displayStudents();
+searchStudent("Ali");
+findTopper();
+deleteStudent(101);
+displayStudents();
+    </script>
+</body>
+</html>
